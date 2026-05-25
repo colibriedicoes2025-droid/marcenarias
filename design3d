@@ -1,0 +1,1520 @@
+html
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcenaria Studio Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --acc:#C96A10;
+  --acc2:#E07A20;
+  --acc-light:#FFF4EB;
+  --acc-mid:#FFE0C0;
+  --bg:#F7F5F2;
+  --bg2:#FFFFFF;
+  --bg3:#F0EDE8;
+  --border:#E2DDD6;
+  --border2:#CCC8C0;
+  --text:#1A1714;
+  --text2:#6B6560;
+  --text3:#A09890;
+  --sidebar-w:220px;
+  --radius:10px;
+  --radius-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.10);
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* ═══════════════════════════════════════
+   PAGES
+═══════════════════════════════════════ */
+.page{display:none;width:100%;min-height:100vh}
+.page.active{display:flex}
+
+/* ═══════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════ */
+#pg-login{align-items:center;justify-content:center;background:var(--bg);flex-direction:column;gap:0}
+.login-wrap{display:flex;width:900px;max-width:98vw;min-height:540px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--border)}
+.login-hero{flex:1;background:#1C1916;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;position:relative;overflow:hidden}
+.lh-pattern{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px}
+.lh-title{font-size:32px;font-weight:600;color:#fff;line-height:1.2;position:relative;z-index:1}
+.lh-title span{color:var(--acc2)}
+.lh-sub{font-size:14px;color:rgba(255,255,255,0.45);margin-top:10px;position:relative;z-index:1;line-height:1.6}
+.lh-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:30px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:24px;position:relative;z-index:1}
+.lh-features{display:flex;flex-direction:column;gap:8px;margin-top:24px;position:relative;z-index:1}
+.lh-feat{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,0.5)}
+.lh-feat i{color:var(--acc2);font-size:14px}
+.login-form-side{width:380px;background:var(--bg2);padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.lf-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+.lf-icon{width:40px;height:40px;background:var(--acc2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0}
+.lf-brand{font-size:15px;font-weight:600;color:var(--text);line-height:1.2}
+.lf-brand-sub{font-size:11px;color:var(--text3)}
+.lf-title{font-size:20px;font-weight:600;margin-bottom:6px}
+.lf-sub{font-size:13px;color:var(--text2);margin-bottom:28px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;letter-spacing:0.2px}
+.f-in{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg2);transition:border 0.15s,box-shadow 0.15s;outline:none}
+.f-in:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(224,122,32,0.12)}
+.f-in::placeholder{color:var(--text3)}
+.btn-login{width:100%;padding:12px;background:var(--acc2);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background 0.15s;margin-top:6px;letter-spacing:0.2px}
+.btn-login:hover{background:var(--acc)}
+.err{font-size:12px;color:#C62828;margin-top:8px;display:none;padding:8px 12px;background:#FEE;border-radius:var(--radius-sm);border:1px solid #F5C0C0}
+.lf-footer{margin-top:20px;text-align:center;font-size:12px;color:var(--text3)}
+.lf-link{color:var(--acc2);cursor:pointer;text-decoration:none}
+.lf-link:hover{text-decoration:underline}
+.demo-hint{font-size:11px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:16px;font-family:'DM Mono',monospace}
+
+/* ═══════════════════════════════════════
+   SETUP / ONBOARDING
+═══════════════════════════════════════ */
+#pg-setup{align-items:center;justify-content:center;background:var(--bg);flex-direction:column;min-height:100vh}
+.setup-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px;width:480px;max-width:96vw;box-shadow:var(--shadow-md)}
+.setup-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.steps{display:flex;gap:6px;margin-bottom:28px}
+.step-dot{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background 0.3s}
+.step-dot.done{background:var(--acc2)}
+.setup-step{display:none}
+.setup-step.active{display:block}
+.su-title{font-size:20px;font-weight:600;margin-bottom:4px}
+.su-sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.color-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.co{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.15s;position:relative}
+.co.sel{border-color:#fff;box-shadow:0 0 0 2px var(--text);transform:scale(1.1)}
+.preview-btn{height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;margin-top:10px;transition:background 0.2s}
+.su-confirm{background:var(--bg3);border-radius:var(--radius);padding:16px;margin-bottom:20px}
+.su-confirm-brand{font-size:18px;font-weight:600;margin-bottom:4px}
+.su-confirm-sub{font-size:12px;color:var(--text2)}
+.btn-su{width:100%;padding:11px;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--acc2);color:#fff}
+.btn-su:hover{background:var(--acc)}
+.btn-su-sec{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-su-sec:hover{background:var(--bg3)}
+.su-back{font-size:12px;color:var(--text3);text-align:center;margin-top:12px;cursor:pointer}
+.su-back:hover{color:var(--acc2)}
+
+/* ═══════════════════════════════════════
+   MAIN APP LAYOUT
+═══════════════════════════════════════ */
+#pg-app{flex-direction:row;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:#1C1916;display:flex;flex-direction:column;flex-shrink:0;position:relative}
+.sb-logo{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;cursor:pointer;transition:background 0.15s}
+.sb-logo:hover{background:rgba(255,255,255,0.04)}
+.sb-logo-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+.sb-brand{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;line-height:1.3}
+.sb-user{font-size:10px;color:rgba(255,255,255,0.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.sb-edit-hint{font-size:9px;color:rgba(255,255,255,0.2);letter-spacing:0.3px}
+.nav-sec{padding:12px 0 4px}
+.nav-lbl{font-size:9px;font-weight:600;color:rgba(255,255,255,0.25);padding:0 16px 6px;letter-spacing:1px;text-transform:uppercase}
+.nav-i{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;font-size:12px;color:rgba(255,255,255,0.5);border-left:2px solid transparent;transition:all 0.12s}
+.nav-i:hover{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.85)}
+.nav-i.on{background:rgba(224,122,32,0.15);color:#F5A060;border-left-color:var(--acc2);font-weight:500}
+.nav-i i{font-size:15px}
+.sb-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,0.06);padding:8px 0}
+.sb-version{font-size:10px;color:rgba(255,255,255,0.18);padding:6px 16px;font-family:'DM Mono',monospace}
+.main-col{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:100vh}
+.topbar{height:54px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:12px;flex-shrink:0;position:sticky;top:0;z-index:50}
+.tb-title{font-size:15px;font-weight:600;color:var(--text);flex:1}
+.tb-badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--acc-light);color:var(--acc);font-weight:500;border:1px solid var(--acc-mid)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;transition:all 0.12s;white-space:nowrap}
+.btn:hover{background:var(--bg3);border-color:var(--border2)}
+.btn-p{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.btn-p:hover{background:var(--acc)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.content{flex:1;overflow-y:auto;padding:22px}
+.scr{display:none}
+.scr.on{display:block}
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.mc-ico{width:34px;height:34px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:17px}
+.mc-lbl{font-size:11px;color:var(--text2);font-weight:500;margin-bottom:4px}
+.mc-val{font-size:24px;font-weight:600;color:var(--text)}
+.mc-d{font-size:11px;margin-top:3px}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-t{font-size:13px;font-weight:600;color:var(--text)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.15s}
+.pc:hover{border-color:var(--acc2);box-shadow:var(--shadow)}
+.pc-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+.pc-info{padding:12px 14px}
+.pc-name{font-size:13px;font-weight:500;color:var(--text)}
+.pc-cli{font-size:11px;color:var(--text3);margin-top:2px;display:flex;align-items:center;gap:4px}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px}
+.b-orc{background:#FFF3CD;color:#7A5800}
+.b-apr{background:#D1FAE5;color:#065F46}
+.b-pro{background:#DBEAFE;color:#1E40AF}
+.b-con{background:#F0F0F0;color:#555}
+.b-ins{background:#FDE8D8;color:#7A3010}
+.pc-add{border-style:dashed!important;display:flex;align-items:center;justify-content:center;min-height:180px}
+.pc-add:hover{background:var(--acc-light)!important;border-color:var(--acc2)!important}
+.pc-add-inner{text-align:center;padding:20px}
+.pc-add-inner i{font-size:28px;color:var(--text3);display:block;margin-bottom:6px}
+.pc-add-inner span{font-size:12px;color:var(--text3)}
+
+/* ═══════════════════════════════════════
+   EDITOR
+═══════════════════════════════════════ */
+.ed-layout{display:flex;height:calc(100vh - 54px);margin:-22px}
+.ed-tools{width:52px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:3px}
+.tb2{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);cursor:pointer;color:var(--text2);font-size:16px;transition:all 0.12s;position:relative}
+.tb2:hover{background:var(--bg3)}
+.tb2.on{background:var(--acc-light);color:var(--acc2)}
+.tb2 .tooltip{position:absolute;left:46px;top:50%;transform:translateY(-50%);background:#1C1916;color:#fff;font-size:11px;padding:4px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.1s;z-index:999}
+.tb2:hover .tooltip{opacity:1}
+.tdiv{width:28px;height:1px;background:var(--border);margin:4px 0}
+.ed-canvas{flex:1;background:#ECEAE5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.canvas-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px);background-size:24px 24px}
+.view-switch{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.vs-btn{padding:6px 14px;font-size:11px;font-weight:500;cursor:pointer;color:var(--text2);transition:all 0.12s;font-family:'DM Sans',sans-serif;border:none;background:none}
+.vs-btn.on{background:var(--acc-light);color:var(--acc2)}
+.ed-zoom{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 8px;font-size:11px;color:var(--text2)}
+.ed-zoom button{background:none;border:none;cursor:pointer;color:var(--text2);font-size:15px;padding:0 2px;font-family:'DM Sans',sans-serif}
+.room-container{position:relative}
+.room-outline{border:2px solid #333;background:rgba(255,255,255,0.6);position:relative}
+.furn{position:absolute;background:rgba(200,106,16,0.12);border:1.5px solid var(--acc2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--acc);cursor:move;font-weight:500;text-align:center;padding:2px;transition:box-shadow 0.12s;user-select:none}
+.furn:hover{box-shadow:0 0 0 3px rgba(224,122,32,0.2)}
+.furn.selected{box-shadow:0 0 0 3px rgba(224,122,32,0.4);background:rgba(200,106,16,0.2)}
+.dim-label{position:absolute;font-size:10px;color:#888;font-weight:500;pointer-events:none}
+.ai-suggestion{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid #F0C040;border-radius:var(--radius);padding:9px 14px;font-size:11px;color:#7A5800;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:var(--shadow);max-width:500px}
+.ai-suggestion i{color:var(--acc2);font-size:14px;flex-shrink:0}
+.ai-dismiss{margin-left:10px;font-size:10px;cursor:pointer;color:var(--text3);text-decoration:underline}
+.ed-props{width:240px;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;flex-shrink:0}
+.props-header{padding:16px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.props-title{font-size:13px;font-weight:600;color:var(--text)}
+.props-body{padding:14px 16px}
+.p-grp{margin-bottom:16px}
+.p-lbl{font-size:11px;font-weight:500;color:var(--text2);margin-bottom:5px;display:block}
+.p-in{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg2);outline:none;transition:border 0.12s}
+.p-in:focus{border-color:var(--acc2)}
+.p-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sw{width:22px;height:22px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:all 0.12s}
+.sw.on{border-color:var(--acc2);transform:scale(1.15)}
+.no-proj-msg{padding:20px;text-align:center;font-size:12px;color:var(--text3)}
+
+/* ═══════════════════════════════════════
+   LIBRARY
+═══════════════════════════════════════ */
+.lib-layout{display:flex;height:calc(100vh - 54px);margin:-22px}
+.lib-sidebar{width:170px;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0}
+.lib-sec-lbl{font-size:9px;font-weight:600;color:var(--text3);padding:14px 14px 5px;letter-spacing:1px;text-transform:uppercase}
+.lc{display:flex;align-items:center;gap:7px;padding:7px 14px;font-size:12px;color:var(--text2);cursor:pointer;transition:all 0.12s;border-left:2px solid transparent}
+.lc:hover{background:var(--bg3);color:var(--text)}
+.lc.on{background:var(--acc-light);color:var(--acc);border-left-color:var(--acc2);font-weight:500}
+.lib-main{flex:1;padding:18px;overflow-y:auto;background:var(--bg)}
+.lib-search-wrap{position:relative;margin-bottom:16px}
+.lib-search-wrap i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text3)}
+.lib-search{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:'DM Sans',sans-serif;background:var(--bg2);color:var(--text);outline:none}
+.lib-search:focus{border-color:var(--acc2)}
+.lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.li{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 8px;cursor:pointer;transition:all 0.12s;text-align:center}
+.li:hover{border-color:var(--acc2);background:var(--acc-light);transform:translateY(-1px)}
+.li-ico{font-size:26px;margin-bottom:6px;display:block}
+.li-name{font-size:11px;color:var(--text2);font-weight:500;line-height:1.3}
+.li-tag{font-size:9px;color:var(--text3);margin-top:3px}
+
+/* ═══════════════════════════════════════
+   CRM
+═══════════════════════════════════════ */
+.crm-table{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.ct-h,.ct-r{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 70px}
+.ct-h{background:var(--bg3);border-bottom:1px solid var(--border)}
+.ct-r{border-top:1px solid var(--border);transition:background 0.1s}
+.ct-r:hover{background:var(--bg3)}
+.cc{padding:10px 14px;font-size:12px;color:var(--text);display:flex;align-items:center}
+.cc.h{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.3px;text-transform:uppercase}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;margin-right:9px;flex-shrink:0;background:var(--acc-light);color:var(--acc)}
+.crm-empty{text-align:center;padding:50px 20px;color:var(--text3)}
+.crm-empty i{font-size:36px;display:block;margin-bottom:10px;color:var(--border2)}
+
+/* ═══════════════════════════════════════
+   BUDGET
+═══════════════════════════════════════ */
+.budget-layout{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.bi-table{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.bi-h,.bi-r{display:grid;grid-template-columns:2fr 0.6fr 1fr 1fr 40px}
+.bi-h{background:var(--bg3);border-bottom:1px solid var(--border)}
+.bi-r{border-top:1px solid var(--border)}
+.bc{padding:9px 12px;font-size:12px;color:var(--text);display:flex;align-items:center}
+.bc.h{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.3px}
+.sum-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.sum-row{display:flex;justify-content:space-between;padding:8px 0;font-size:12px;border-bottom:1px solid var(--bg3)}
+.sum-row:last-child{border:none}
+.sum-total{font-size:20px;font-weight:600;color:var(--acc2)}
+
+/* ═══════════════════════════════════════
+   PRESENTATION
+═══════════════════════════════════════ */
+.pres-wrap{background:#151310;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.pres-topbar{padding:16px 22px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between}
+.pres-logo-txt{font-size:14px;font-weight:600;color:rgba(255,255,255,0.9)}
+.pres-client-txt{font-size:11px;color:rgba(255,255,255,0.38)}
+.pres-nav{display:flex;gap:6px}
+.pn-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.pres-slides{display:flex;height:280px}
+.pres-slide{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:#1C1916}
+.pres-slide-icon{font-size:60px;margin-bottom:14px;opacity:0.75}
+.pres-slide-title{font-size:22px;font-weight:600;color:#fff;margin-bottom:6px}
+.pres-slide-sub{font-size:12px;color:rgba(255,255,255,0.38);line-height:1.6}
+.pres-stats{display:flex;gap:24px;justify-content:center;margin-top:18px}
+.pstat{text-align:center}
+.pstat-val{font-size:20px;font-weight:600;color:var(--acc2)}
+.pstat-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px}
+.pres-actions{padding:14px 22px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:8px;justify-content:center}
+.pa-btn{padding:8px 18px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.65)}
+.pa-btn:hover{background:rgba(255,255,255,0.12)}
+.pa-btn.primary{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.pa-btn.primary:hover{background:var(--acc)}
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.set-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.set-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.set-card-title i{font-size:16px;color:var(--acc2)}
+.saved-msg{display:none;font-size:12px;color:#065F46;margin-top:12px;padding:8px 12px;background:#D1FAE5;border-radius:var(--radius-sm);display:none;align-items:center;gap:6px}
+
+/* ═══════════════════════════════════════
+   MODALS
+═══════════════════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border-radius:16px;padding:28px;width:420px;max-width:96vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);border:1px solid var(--border)}
+.modal-title{font-size:16px;font-weight:600;margin-bottom:18px;color:var(--text)}
+.modal-footer{display:flex;gap:8px;margin-top:20px}
+.modal-footer .btn{flex:1;justify-content:center}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast{position:fixed;bottom:24px;right:24px;background:#1C1916;color:#fff;padding:12px 18px;border-radius:var(--radius);font-size:13px;z-index:2000;display:none;align-items:center;gap:8px;box-shadow:var(--shadow-md);border:1px solid rgba(255,255,255,0.1)}
+.toast.show{display:flex;animation:slideUp 0.25s ease}
+@keyframes slideUp{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ═══════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:768px){
+  .login-hero{display:none}
+  .login-form-side{width:100%}
+  .metrics{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .budget-layout{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+  :root{--sidebar-w:0px}
+  .sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="pg-login" class="page active">
+  <div class="login-wrap">
+    <div class="login-hero">
+      <div class="lh-pattern"></div>
+      <div class="lh-badge"><i class="ti ti-certificate"></i> Software profissional para marceneiros</div>
+      <div class="lh-title">Design de móveis<br><span>planejados</span><br>para profissionais</div>
+      <div class="lh-sub">Crie projetos completos, impressione clientes<br>e feche mais contratos.</div>
+      <div class="lh-features">
+        <div class="lh-feat"><i class="ti ti-3d-cube-sphere"></i> Editor 3D com drag & drop</div>
+        <div class="lh-feat"><i class="ti ti-sparkles"></i> IA assistente de design</div>
+        <div class="lh-feat"><i class="ti ti-receipt"></i> Orçamento automático</div>
+        <div class="lh-feat"><i class="ti ti-presentation"></i> Apresentação premium para clientes</div>
+      </div>
+    </div>
+    <div class="login-form-side">
+      <div class="lf-logo">
+        <div class="lf-icon" id="li-icon">🪵</div>
+        <div>
+          <div class="lf-brand" id="li-brand">Marcenaria Studio Pro</div>
+          <div class="lf-brand-sub">Software de móveis planejados</div>
+        </div>
+      </div>
+      <div class="lf-title">Bem-vindo de volta</div>
+      <div class="lf-sub">Entre com seus dados para acessar o painel.</div>
+      <div class="demo-hint"><i class="ti ti-info-circle"></i> Demo: <strong>admin@marcenaria.com</strong> / <strong>123456</strong></div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="f-in" id="li-email" type="email" placeholder="seu@email.com" value="admin@marcenaria.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input class="f-in" id="li-pass" type="password" placeholder="••••••••" value="123456">
+      </div>
+      <div class="err" id="li-err">E-mail ou senha incorretos. Tente novamente.</div>
+      <button class="btn-login" onclick="doLogin()">
+        <i class="ti ti-login"></i> Entrar no sistema
+      </button>
+      <div class="lf-footer">
+        Primeiro acesso? <a class="lf-link" onclick="goSetup()">Criar conta gratuita</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SETUP ═══════════════ -->
+<div id="pg-setup" class="page">
+  <div class="setup-wrap">
+    <div class="setup-logo">
+      <div class="lf-icon" style="width:32px;height:32px;font-size:16px" id="su-icon">🪵</div>
+      <div class="lf-brand" id="su-brand-display">Marcenaria Studio Pro</div>
+    </div>
+    <div class="steps">
+      <div class="step-dot done" id="sd1"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-dot" id="sd3"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="setup-step active" id="ss1">
+      <div class="su-title">Criar sua conta</div>
+      <div class="su-sub">Vamos configurar tudo em 3 passos simples.</div>
+      <div class="form-group"><label class="form-label">Seu nome completo</label><input class="f-in" id="su-name" placeholder="João da Silva"></div>
+      <div class="row2">
+        <div class="form-group"><label class="form-label">E-mail</label><input class="f-in" id="su-email" placeholder="joao@email.com"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input class="f-in" id="su-pass" type="password" placeholder="Mín. 6 caracteres"></div>
+      </div>
+      <button class="btn-su" onclick="setupNext(2)"><i class="ti ti-arrow-right"></i> Continuar</button>
+      <div class="su-back" onclick="goLogin()">← Já tenho conta</div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="setup-step" id="ss2">
+      <div class="su-title">Sua marcenaria</div>
+      <div class="su-sub">Essas informações aparecem nos projetos e apresentações.</div>
+      <div class="form-group"><label class="form-label">Nome da marcenaria</label><input class="f-in" id="su-brand" placeholder="Ex: Madeiras Farias" oninput="suPreviewBrand()"></div>
+      <div class="row2">
+        <div class="form-group"><label class="form-label">Cidade</label><input class="f-in" id="su-city" placeholder="Curitiba - PR"></div>
+        <div class="form-group"><label class="form-label">WhatsApp</label><input class="f-in" id="su-phone" placeholder="(41) 99999-0000"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cor principal da marca</label>
+        <div class="color-opts" id="su-colors">
+          <div class="co sel" style="background:#E07A20" data-c="#E07A20" data-d="#C96A10" onclick="suPickColor(this)" title="Âmbar"></div>
+          <div class="co" style="background:#1A6EDB" data-c="#1A6EDB" data-d="#1255AF" onclick="suPickColor(this)" title="Azul"></div>
+          <div class="co" style="background:#2A8C5A" data-c="#2A8C5A" data-d="#1D6640" onclick="suPickColor(this)" title="Verde"></div>
+          <div class="co" style="background:#7C4DFF" data-c="#7C4DFF" data-d="#5E35B1" onclick="suPickColor(this)" title="Roxo"></div>
+          <div class="co" style="background:#C62828" data-c="#C62828" data-d="#961E1E" onclick="suPickColor(this)" title="Vermelho"></div>
+          <div class="co" style="background:#37474F" data-c="#37474F" data-d="#263238" onclick="suPickColor(this)" title="Grafite"></div>
+          <div class="co" style="background:#00838F" data-c="#00838F" data-d="#006064" onclick="suPickColor(this)" title="Teal"></div>
+          <div class="co" style="background:#AD1457" data-c="#AD1457" data-d="#880E4F" onclick="suPickColor(this)" title="Rosa"></div>
+        </div>
+        <div class="preview-btn" id="su-color-preview" style="background:#E07A20">Prévia dos botões e destaques</div>
+      </div>
+      <button class="btn-su" onclick="setupNext(3)"><i class="ti ti-arrow-right"></i> Continuar</button>
+      <div class="su-back" onclick="setupBack(1)">← Voltar</div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="setup-step" id="ss3">
+      <div class="su-title">Tudo pronto! 🎉</div>
+      <div class="su-sub">Sua marcenaria foi configurada. Você pode editar tudo nas configurações.</div>
+      <div class="su-confirm">
+        <div class="su-confirm-brand" id="su-prev-brand">—</div>
+        <div class="su-confirm-sub" id="su-prev-user">—</div>
+      </div>
+      <button class="btn-su" onclick="finishSetup()"><i class="ti ti-rocket"></i> Acessar meu painel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN APP ═══════════════ -->
+<div id="pg-app" class="page">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-logo" onclick="showScr('settings')" title="Clique para editar">
+      <div class="sb-logo-icon" id="sb-icon" style="background:var(--acc2)">🪵</div>
+      <div style="overflow:hidden">
+        <div class="sb-brand" id="sb-brand">Marcenaria Studio</div>
+        <div class="sb-user" id="sb-user">admin@marcenaria.com</div>
+      </div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Principal</div>
+      <div class="nav-i on" onclick="showScr('dashboard')"><i class="ti ti-layout-dashboard"></i> Painel</div>
+      <div class="nav-i" onclick="showScr('editor')"><i class="ti ti-3d-cube-sphere"></i> Editor 3D</div>
+      <div class="nav-i" onclick="showScr('library')"><i class="ti ti-building-store"></i> Biblioteca</div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Negócios</div>
+      <div class="nav-i" onclick="showScr('crm')"><i class="ti ti-users"></i> Clientes</div>
+      <div class="nav-i" onclick="showScr('budget')"><i class="ti ti-receipt"></i> Orçamentos</div>
+      <div class="nav-i" onclick="showScr('presentation')"><i class="ti ti-presentation"></i> Apresentação</div>
+    </div>
+    <div class="sb-bottom">
+      <div class="nav-i" onclick="showScr('settings')"><i class="ti ti-settings"></i> Configurações</div>
+      <div class="nav-i" onclick="doLogout()"><i class="ti ti-logout"></i> Sair</div>
+      <div class="sb-version">v1.0.0 · Studio Pro</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-col">
+    <div class="topbar">
+      <span class="tb-title" id="tb-title">Painel principal</span>
+      <span class="tb-badge" id="tb-badge">0 projetos</span>
+      <div id="tb-actions" style="display:flex;gap:8px">
+        <button class="btn btn-p" id="tb-main-action" onclick="openModal('proj')">
+          <i class="ti ti-plus"></i> Novo projeto
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="scr on" id="scr-dashboard">
+        <div class="metrics">
+          <div class="mc">
+            <div class="mc-ico" style="background:var(--acc-light)"><i class="ti ti-folders" style="color:var(--acc2);font-size:17px"></i></div>
+            <div class="mc-lbl">Projetos ativos</div>
+            <div class="mc-val" id="d-proj">0</div>
+            <div class="mc-d" id="d-proj-d" style="color:var(--text3)">Nenhum ainda</div>
+          </div>
+          <div class="mc">
+            <div class="mc-ico" style="background:#EFF6FF"><i class="ti ti-users" style="color:#1A6EDB;font-size:17px"></i></div>
+            <div class="mc-lbl">Clientes</div>
+            <div class="mc-val" id="d-cli">0</div>
+            <div class="mc-d" id="d-cli-d" style="color:var(--text3)">Cadastre o primeiro</div>
+          </div>
+          <div class="mc">
+            <div class="mc-ico" style="background:#FFF3CD"><i class="ti ti-clock" style="color:#7A5800;font-size:17px"></i></div>
+            <div class="mc-lbl">Orçamentos pendentes</div>
+            <div class="mc-val" id="d-orc">0</div>
+            <div class="mc-d" style="color:var(--text3)">Aguardando aprovação</div>
+          </div>
+          <div class="mc">
+            <div class="mc-ico" style="background:#D1FAE5"><i class="ti ti-currency-dollar" style="color:#065F46;font-size:17px"></i></div>
+            <div class="mc-lbl">Faturamento estimado</div>
+            <div class="mc-val" id="d-fat" style="font-size:19px">R$ 0</div>
+            <div class="mc-d" style="color:#065F46">este mês</div>
+          </div>
+        </div>
+        <div class="sec-header">
+          <div class="sec-t">Seus projetos</div>
+          <button class="btn btn-sm" onclick="openModal('proj')"><i class="ti ti-plus"></i> Novo projeto</button>
+        </div>
+        <div class="proj-grid" id="proj-grid">
+          <div class="pc pc-add" onclick="openModal('proj')">
+            <div class="pc-add-inner">
+              <i class="ti ti-plus"></i>
+              <span>Criar primeiro projeto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITOR 3D -->
+      <div class="scr" id="scr-editor" style="margin:-22px">
+        <div class="ed-layout">
+          <div class="ed-tools">
+            <div class="tb2 on" data-tool="select"><i class="ti ti-cursor-text"></i><div class="tooltip">Selecionar</div></div>
+            <div class="tb2" data-tool="move"><i class="ti ti-hand-move"></i><div class="tooltip">Mover</div></div>
+            <div class="tdiv"></div>
+            <div class="tb2" data-tool="wall"><i class="ti ti-square"></i><div class="tooltip">Parede</div></div>
+            <div class="tb2" data-tool="door"><i class="ti ti-door"></i><div class="tooltip">Porta</div></div>
+            <div class="tb2" data-tool="window"><i class="ti ti-layout-bottombar"></i><div class="tooltip">Janela</div></div>
+            <div class="tdiv"></div>
+            <div class="tb2" data-tool="furniture"><i class="ti ti-armchair"></i><div class="tooltip">Inserir móvel</div></div>
+            <div class="tb2" data-tool="measure"><i class="ti ti-ruler"></i><div class="tooltip">Medidas</div></div>
+            <div class="tb2" data-tool="light"><i class="ti ti-bulb"></i><div class="tooltip">Iluminação</div></div>
+            <div class="tdiv"></div>
+            <div class="tb2" onclick="showToast('Ação desfeita')"><i class="ti ti-arrow-back-up"></i><div class="tooltip">Desfazer</div></div>
+            <div class="tb2" onclick="showToast('Ação refeita')"><i class="ti ti-arrow-forward-up"></i><div class="tooltip">Refazer</div></div>
+            <div class="tdiv"></div>
+            <div class="tb2" onclick="showToast('Projeto salvo!')"><i class="ti ti-device-floppy"></i><div class="tooltip">Salvar</div></div>
+          </div>
+          <div class="ed-canvas" id="ed-canvas">
+            <div class="canvas-bg"></div>
+            <div class="view-switch">
+              <button class="vs-btn on" onclick="switchView(this,'2d')">Planta 2D</button>
+              <button class="vs-btn" onclick="switchView(this,'3d')">Vista 3D</button>
+              <button class="vs-btn" onclick="switchView(this,'tour')">Tour virtual</button>
+            </div>
+            <div class="room-container" id="room-container">
+              <div class="room-outline" id="room-outline" style="width:400px;height:320px">
+                <div class="dim-label" style="top:-18px;left:0;right:0;text-align:center">── 420 cm ──</div>
+                <div class="dim-label" style="right:-38px;top:0;bottom:0;writing-mode:vertical-rl;display:flex;align-items:center">330 cm</div>
+                <div class="furn" id="f1" style="left:8px;top:8px;width:115px;height:48px" onclick="selectFurn('f1')">Armário superior</div>
+                <div class="furn" id="f2" style="left:130px;top:8px;width:78px;height:48px" onclick="selectFurn('f2')">Micro-ondas</div>
+                <div class="furn" id="f3" style="left:8px;bottom:8px;width:190px;height:52px" onclick="selectFurn('f3')">Bancada + Pia</div>
+                <div class="furn" id="f4" style="right:8px;top:8px;width:76px;height:170px" onclick="selectFurn('f4')">Geladeira</div>
+                <div class="furn" id="f5" style="left:8px;bottom:68px;width:96px;height:38px;background:rgba(42,140,90,0.12);border-color:#2A8C5A;color:#1D6640" onclick="selectFurn('f5')">Cooktop</div>
+              </div>
+            </div>
+            <div class="ai-suggestion" id="ai-tip">
+              <i class="ti ti-sparkles"></i>
+              <span>IA sugere: corredor com 95 cm — ampliar para 110 cm melhora a ergonomia.</span>
+              <span class="ai-dismiss" onclick="document.getElementById('ai-tip').style.display='none'">dispensar</span>
+            </div>
+            <div class="ed-zoom">
+              <button onclick="zoomOut()">−</button>
+              <span id="zoom-pct">100%</span>
+              <button onclick="zoomIn()">+</button>
+            </div>
+          </div>
+          <div class="ed-props">
+            <div class="props-header">
+              <div class="props-title" id="props-title">Armário superior</div>
+              <button class="btn btn-sm" style="padding:4px 8px"><i class="ti ti-copy"></i></button>
+            </div>
+            <div class="props-body">
+              <div class="p-grp">
+                <div class="p-lbl">Dimensões (cm)</div>
+                <div class="p-row">
+                  <div><span class="p-lbl">Largura</span><input class="p-in" id="p-larg" value="120" type="number" oninput="updateFurn()"></div>
+                  <div><span class="p-lbl">Altura</span><input class="p-in" id="p-alt" value="72" type="number"></div>
+                </div>
+                <div style="margin-top:8px"><span class="p-lbl">Profundidade</span><input class="p-in" value="35" type="number"></div>
+              </div>
+              <div class="p-grp">
+                <div class="p-lbl">Material</div>
+                <select class="p-in">
+                  <option>MDF Branco TX</option>
+                  <option>MDF Carvalho Natural</option>
+                  <option>MDF Cinza Cimento</option>
+                  <option>MDF Freijó</option>
+                  <option>BP Amadeirado</option>
+                  <option>MDF Preto Fosco</option>
+                </select>
+                <div class="swatches">
+                  <div class="sw on" style="background:#F5F5F0" title="Branco TX"></div>
+                  <div class="sw" style="background:#C8A878" title="Carvalho"></div>
+                  <div class="sw" style="background:#8B7355" title="Freijó"></div>
+                  <div class="sw" style="background:#2D2D2D" title="Preto fosco"></div>
+                  <div class="sw" style="background:#A0A8B0" title="Cinza cimento"></div>
+                  <div class="sw" style="background:#D4C5A0" title="Nude"></div>
+                </div>
+              </div>
+              <div class="p-grp">
+                <div class="p-lbl">Portas</div>
+                <div class="p-row">
+                  <div><span class="p-lbl">Quantidade</span><input class="p-in" value="2" type="number" min="0" max="8"></div>
+                  <div><span class="p-lbl">Tipo</span>
+                    <select class="p-in">
+                      <option>Abrir</option>
+                      <option>Deslizar</option>
+                      <option>Basculante</option>
+                      <option>Dobrar</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="p-grp">
+                <div class="p-lbl">Puxador</div>
+                <select class="p-in">
+                  <option>Sem puxador</option>
+                  <option>Perfil alumínio fosco</option>
+                  <option>Botão moderno</option>
+                  <option>Barra inox escovado</option>
+                  <option>Concha plástica</option>
+                </select>
+              </div>
+              <div class="p-grp">
+                <div class="p-lbl">LED interno</div>
+                <select class="p-in">
+                  <option>Sem LED</option>
+                  <option>Fita LED branca quente</option>
+                  <option>Fita LED branca fria</option>
+                  <option>Spot LED embutido</option>
+                </select>
+              </div>
+              <div class="p-grp">
+                <div class="p-lbl">Dobradiças</div>
+                <select class="p-in">
+                  <option>Caneco standard</option>
+                  <option>Caneco slow-close</option>
+                  <option>Push-open</option>
+                </select>
+              </div>
+              <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:4px" onclick="showToast('Alterações aplicadas ao móvel!')">
+                <i class="ti ti-check"></i> Aplicar alterações
+              </button>
+              <button class="btn" style="width:100%;justify-content:center;margin-top:8px;color:#C62828;border-color:#F5C0C0" onclick="showToast('Móvel removido')">
+                <i class="ti ti-trash"></i> Remover móvel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIBRARY -->
+      <div class="scr" id="scr-library" style="margin:-22px">
+        <div class="lib-layout">
+          <div class="lib-sidebar">
+            <div class="lib-sec-lbl">Ambientes</div>
+            <div class="lc on" onclick="setLibCat(this,'cozinha')"><span>🍳</span> Cozinha</div>
+            <div class="lc" onclick="setLibCat(this,'quarto')"><span>🛏️</span> Quarto</div>
+            <div class="lc" onclick="setLibCat(this,'closet')"><span>👗</span> Closet</div>
+            <div class="lc" onclick="setLibCat(this,'homeoffice')"><span>🖥️</span> Home Office</div>
+            <div class="lc" onclick="setLibCat(this,'sala')"><span>📺</span> Sala</div>
+            <div class="lc" onclick="setLibCat(this,'banheiro')"><span>🚿</span> Banheiro</div>
+            <div class="lc" onclick="setLibCat(this,'lavanderia')"><span>🏠</span> Lavanderia</div>
+            <div class="lib-sec-lbl" style="margin-top:8px">Extras</div>
+            <div class="lc" onclick="setLibCat(this,'decoracao')"><span>🛋️</span> Decoração</div>
+            <div class="lc" onclick="setLibCat(this,'acabamentos')"><span>🪟</span> Acabamentos</div>
+            <div class="lc" onclick="setLibCat(this,'ferragens')"><span>🔩</span> Ferragens</div>
+          </div>
+          <div class="lib-main">
+            <div class="lib-search-wrap">
+              <i class="ti ti-search"></i>
+              <input class="lib-search" placeholder="Buscar móveis, materiais, acessórios..." id="lib-search" oninput="filterLib()">
+            </div>
+            <div class="sec-t" id="lib-cat-title">Móveis de cozinha <span style="color:var(--text3);font-weight:400">(42 itens)</span></div>
+            <div style="margin-top:12px"></div>
+            <div class="lib-grid" id="lib-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRM -->
+      <div class="scr" id="scr-crm">
+        <div class="sec-header" style="margin-bottom:16px">
+          <div class="sec-t">Clientes <span id="crm-count" style="color:var(--text3);font-weight:400">(0)</span></div>
+          <button class="btn btn-p" onclick="openModal('client')"><i class="ti ti-user-plus"></i> Novo cliente</button>
+        </div>
+        <div id="crm-empty" class="crm-empty">
+          <i class="ti ti-users"></i>
+          <div style="font-size:14px;font-weight:500;margin-bottom:4px">Nenhum cliente ainda</div>
+          <div style="font-size:12px">Clique em "Novo cliente" para começar a organizar seus projetos.</div>
+        </div>
+        <div class="crm-table" id="crm-table" style="display:none">
+          <div class="ct-h">
+            <div class="cc h">Cliente</div>
+            <div class="cc h">Projeto</div>
+            <div class="cc h">Status</div>
+            <div class="cc h">Valor estimado</div>
+            <div class="cc h"></div>
+          </div>
+          <div id="crm-rows"></div>
+        </div>
+      </div>
+
+      <!-- BUDGET -->
+      <div class="scr" id="scr-budget">
+        <div class="sec-header" style="margin-bottom:16px">
+          <div>
+            <div class="sec-t">Orçamento — Cozinha Ap. 301</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">Cliente: Ana Beatriz Silva · atualizado agora</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="showToast('PDF gerado com sucesso!')"><i class="ti ti-file-export"></i> Exportar PDF</button>
+            <button class="btn btn-p" onclick="showToast('Orçamento enviado por e-mail!')"><i class="ti ti-send"></i> Enviar ao cliente</button>
+          </div>
+        </div>
+        <div class="budget-layout">
+          <div>
+            <div class="bi-table">
+              <div class="bi-h">
+                <div class="bc h">Item / Descrição</div>
+                <div class="bc h">Qtd</div>
+                <div class="bc h">Valor unit.</div>
+                <div class="bc h">Total</div>
+                <div class="bc h"></div>
+              </div>
+              <div class="bi-r"><div class="bc">Armários superiores MDF Branco TX</div><div class="bc">4</div><div class="bc" style="color:var(--text2)">R$ 820</div><div class="bc" style="font-weight:500">R$ 3.280</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+              <div class="bi-r"><div class="bc">Balcão inferior com gaveteiro</div><div class="bc">3</div><div class="bc" style="color:var(--text2)">R$ 960</div><div class="bc" style="font-weight:500">R$ 2.880</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+              <div class="bi-r"><div class="bc">Torre quente (forno + micro)</div><div class="bc">1</div><div class="bc" style="color:var(--text2)">R$ 1.400</div><div class="bc" style="font-weight:500">R$ 1.400</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+              <div class="bi-r"><div class="bc">Bancada em granito Branco Siena</div><div class="bc">1</div><div class="bc" style="color:var(--text2)">R$ 2.200</div><div class="bc" style="font-weight:500">R$ 2.200</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+              <div class="bi-r"><div class="bc">Ferragens e puxadores — perfil alumínio</div><div class="bc">1</div><div class="bc" style="color:var(--text2)">R$ 480</div><div class="bc" style="font-weight:500">R$ 480</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+              <div class="bi-r"><div class="bc">Mão de obra — montagem e instalação</div><div class="bc">1</div><div class="bc" style="color:var(--text2)">R$ 4.800</div><div class="bc" style="font-weight:500">R$ 4.800</div><div class="bc"><button class="btn btn-sm" style="border:none;background:none;color:var(--text3);padding:0"><i class="ti ti-pencil"></i></button></div></div>
+            </div>
+            <button class="btn" style="margin-top:10px" onclick="showToast('Item adicionado!')"><i class="ti ti-plus"></i> Adicionar item</button>
+          </div>
+          <div class="sum-box">
+            <div class="sec-t" style="margin-bottom:14px">Resumo financeiro</div>
+            <div class="sum-row"><span style="color:var(--text2)">Materiais</span><span>R$ 10.240</span></div>
+            <div class="sum-row"><span style="color:var(--text2)">Ferragens</span><span>R$ 480</span></div>
+            <div class="sum-row"><span style="color:var(--text2)">Mão de obra</span><span>R$ 4.800</span></div>
+            <div class="sum-row"><span style="color:var(--text2)">Lucro sugerido (25%)</span><span style="color:#065F46">R$ 2.880</span></div>
+            <div class="sum-row" style="border-top:2px solid var(--border);padding-top:12px;margin-top:4px">
+              <span style="font-weight:600">Total do projeto</span>
+              <span class="sum-total">R$ 18.400</span>
+            </div>
+            <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:16px" onclick="showToast('Projeto marcado como aprovado pelo cliente!')">
+              <i class="ti ti-check"></i> Cliente aprovou
+            </button>
+            <button class="btn" style="width:100%;justify-content:center;margin-top:8px">
+              <i class="ti ti-edit"></i> Editar orçamento
+            </button>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--bg3)">
+              <div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase">Distribuição de custo</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:3px"><span>Materiais</span><span>56%</span></div>
+                  <div style="height:5px;background:var(--bg3);border-radius:3px"><div style="height:100%;width:56%;background:var(--acc2);border-radius:3px"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:3px"><span>Mão de obra</span><span>26%</span></div>
+                  <div style="height:5px;background:var(--bg3);border-radius:3px"><div style="height:100%;width:26%;background:#1A6EDB;border-radius:3px"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:3px"><span>Lucro</span><span>16%</span></div>
+                  <div style="height:5px;background:var(--bg3);border-radius:3px"><div style="height:100%;width:16%;background:#065F46;border-radius:3px"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESENTATION -->
+      <div class="scr" id="scr-presentation">
+        <div class="sec-header" style="margin-bottom:14px">
+          <div class="sec-t">Apresentação premium</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="showToast('Link copiado para área de transferência!')"><i class="ti ti-link"></i> Copiar link</button>
+            <button class="btn btn-p" onclick="showToast('Mensagem enviada via WhatsApp!')"><i class="ti ti-brand-whatsapp"></i> Enviar WhatsApp</button>
+          </div>
+        </div>
+        <div class="pres-wrap">
+          <div class="pres-topbar">
+            <div>
+              <div class="pres-logo-txt" id="pres-brand-txt">🪵 Marcenaria Studio Pro</div>
+              <div class="pres-client-txt">Proposta para: Ana Beatriz Silva</div>
+            </div>
+            <div class="pres-nav">
+              <button class="pn-btn">← Anterior</button>
+              <button class="pn-btn">Próxima →</button>
+            </div>
+          </div>
+          <div class="pres-slides">
+            <div class="pres-slide">
+              <div>
+                <div class="pres-slide-icon">🍳</div>
+                <div class="pres-slide-title">Cozinha planejada — Ap. 301</div>
+                <div class="pres-slide-sub">Estilo contemporâneo · MDF Branco TX com bancada em granito<br>Ambiente: 420 × 330 cm · Pé-direito: 270 cm</div>
+                <div class="pres-stats">
+                  <div class="pstat"><div class="pstat-val">4</div><div class="pstat-lbl">armários</div></div>
+                  <div class="pstat"><div class="pstat-val">14 m²</div><div class="pstat-lbl">área total</div></div>
+                  <div class="pstat"><div class="pstat-val">R$ 18.4k</div><div class="pstat-lbl">investimento</div></div>
+                  <div class="pstat"><div class="pstat-val">30 dias</div><div class="pstat-lbl">entrega</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pres-actions">
+            <button class="pa-btn" onclick="showToast('Abrindo planta 2D...')">📐 Planta 2D</button>
+            <button class="pa-btn primary" onclick="showToast('Iniciando tour virtual 3D...')">🕶️ Tour virtual 3D</button>
+            <button class="pa-btn" onclick="showToast('Gerando PDF...')">📄 Baixar PDF</button>
+            <button class="pa-btn" onclick="showToast('Projeto aprovado pelo cliente!')">✅ Aprovar projeto</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px">
+            <div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Páginas da apresentação</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--acc-light);border-radius:var(--radius-sm);font-size:12px;font-weight:500;color:var(--acc)"><span>1.</span> Capa do projeto</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;color:var(--text2)"><span>2.</span> Planta baixa</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;color:var(--text2)"><span>3.</span> Vista frontal</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;color:var(--text2)"><span>4.</span> Materiais e cores</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;color:var(--text2)"><span>5.</span> Orçamento detalhado</div>
+            </div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px">
+            <div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Compartilhar</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button class="btn" style="justify-content:flex-start;font-size:12px" onclick="showToast('Link copiado!')"><i class="ti ti-link"></i> Link público</button>
+              <button class="btn" style="justify-content:flex-start;font-size:12px" onclick="showToast('PDF gerado!')"><i class="ti ti-file-type-pdf"></i> Exportar PDF</button>
+              <button class="btn" style="justify-content:flex-start;font-size:12px" onclick="showToast('Enviado por e-mail!')"><i class="ti ti-mail"></i> Enviar por e-mail</button>
+              <button class="btn" style="justify-content:flex-start;font-size:12px" onclick="showToast('Mensagem no WhatsApp!')"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+            </div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px">
+            <div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Status do cliente</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Visualizações</span><span style="font-weight:500">3</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Última abertura</span><span style="font-weight:500">hoje, 14h</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">PDF baixado</span><span style="color:#065F46;font-weight:500">Sim</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Aprovação</span><span style="color:#7A5800;font-weight:500">Pendente</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="scr" id="scr-settings">
+        <div class="sec-t" style="margin-bottom:16px">Configurações da marcenaria</div>
+        <div class="settings-grid">
+          <div class="set-card">
+            <div class="set-card-title"><i class="ti ti-building"></i> Identidade da empresa</div>
+            <div class="form-group"><label class="form-label">Nome da marcenaria</label><input class="f-in" id="cfg-brand" oninput="liveApply('brand')" placeholder="Nome da sua marcenaria"></div>
+            <div class="form-group"><label class="form-label">Slogan (opcional)</label><input class="f-in" id="cfg-slogan" placeholder="Ex: Qualidade em cada detalhe"></div>
+            <div class="row2">
+              <div class="form-group"><label class="form-label">Cidade / Estado</label><input class="f-in" id="cfg-city" placeholder="Curitiba - PR"></div>
+              <div class="form-group"><label class="form-label">WhatsApp</label><input class="f-in" id="cfg-phone" placeholder="(41) 99999-0000"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Site (opcional)</label><input class="f-in" id="cfg-site" placeholder="www.suamarcenaria.com.br"></div>
+          </div>
+          <div class="set-card">
+            <div class="set-card-title"><i class="ti ti-user-circle"></i> Dados de acesso</div>
+            <div class="form-group"><label class="form-label">E-mail de login</label><input class="f-in" id="cfg-email" oninput="liveApply('email')" placeholder="seu@email.com"></div>
+            <div class="form-group"><label class="form-label">Nome do responsável</label><input class="f-in" id="cfg-resp" placeholder="João da Silva"></div>
+            <div class="form-group"><label class="form-label">Nova senha</label><input class="f-in" type="password" id="cfg-pass" placeholder="Deixe em branco para manter atual"></div>
+            <div class="form-group"><label class="form-label">Confirmar nova senha</label><input class="f-in" type="password" id="cfg-pass2" placeholder="Repita a nova senha"></div>
+          </div>
+          <div class="set-card">
+            <div class="set-card-title"><i class="ti ti-palette"></i> Cor principal da marca</div>
+            <div class="color-opts" id="cfg-colors">
+              <div class="co sel" style="background:#E07A20" data-c="#E07A20" data-d="#C96A10" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#1A6EDB" data-c="#1A6EDB" data-d="#1255AF" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#2A8C5A" data-c="#2A8C5A" data-d="#1D6640" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#7C4DFF" data-c="#7C4DFF" data-d="#5E35B1" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#C62828" data-c="#C62828" data-d="#961E1E" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#37474F" data-c="#37474F" data-d="#263238" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#00838F" data-c="#00838F" data-d="#006064" onclick="cfgColor(this)"></div>
+              <div class="co" style="background:#AD1457" data-c="#AD1457" data-d="#880E4F" onclick="cfgColor(this)"></div>
+            </div>
+            <div style="margin-top:14px;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px">Prévia</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn-p btn-sm" id="cfg-prev-btn" style="pointer-events:none">Botão principal</button>
+              <span class="badge" id="cfg-prev-badge" style="font-size:11px;padding:3px 10px">Status</span>
+              <span id="cfg-prev-link" style="font-size:12px;cursor:pointer">Link de acesso</span>
+            </div>
+          </div>
+          <div class="set-card">
+            <div class="set-card-title"><i class="ti ti-crown"></i> Plano atual</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:44px;height:44px;background:var(--acc-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:22px">🌱</div>
+              <div>
+                <div style="font-size:16px;font-weight:600">Plano Gratuito</div>
+                <div style="font-size:12px;color:var(--text3)">5 projetos · 20 clientes</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2)"><i class="ti ti-check" style="color:#065F46"></i> Editor 2D completo</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2)"><i class="ti ti-check" style="color:#065F46"></i> Orçamento automático</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><i class="ti ti-x" style="color:#C62828"></i> Renderização 3D</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><i class="ti ti-x" style="color:#C62828"></i> Tour virtual</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><i class="ti ti-x" style="color:#C62828"></i> Projetos ilimitados</div>
+            </div>
+            <button class="btn btn-p" style="width:100%;justify-content:center" onclick="showToast('Redirecionando para planos...')">
+              <i class="ti ti-rocket"></i> Fazer upgrade — R$ 79/mês
+            </button>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+          <button class="btn btn-p" onclick="saveSettings()"><i class="ti ti-check"></i> Salvar configurações</button>
+          <button class="btn" onclick="showScr('dashboard')"><i class="ti ti-x"></i> Cancelar</button>
+          <div id="cfg-saved" style="font-size:12px;color:#065F46;display:none;align-items:center;gap:5px">
+            <i class="ti ti-check"></i> Salvo com sucesso!
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-col -->
+</div><!-- /pg-app -->
+
+<!-- ═══ MODAL NOVO PROJETO ═══ -->
+<div class="modal-overlay" id="modal-proj">
+  <div class="modal">
+    <div class="modal-title">Novo projeto</div>
+    <div class="form-group"><label class="form-label">Nome do projeto</label><input class="f-in" id="np-name" placeholder="Ex: Cozinha completa — Ap. 301"></div>
+    <div class="form-group"><label class="form-label">Tipo de ambiente</label>
+      <select class="f-in" id="np-tipo">
+        <option value="🍳|#FFF8F0">🍳 Cozinha planejada</option>
+        <option value="🛏️|#EFF2FF">🛏️ Quarto planejado</option>
+        <option value="👗|#F0FFF4">👗 Closet</option>
+        <option value="🖥️|#FFF0F6">🖥️ Home Office</option>
+        <option value="📺|#F5F0FF">📺 Sala de estar</option>
+        <option value="🚿|#F0F8FF">🚿 Banheiro</option>
+        <option value="🏠|#F5FFF0">🏠 Lavanderia</option>
+        <option value="🏢|#FFF5F0">🏢 Ambiente comercial</option>
+        <option value="🪟|#F8F8F8">🪟 Personalizado</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Nome do cliente</label><input class="f-in" id="np-client" placeholder="Deixe em branco se ainda não definido"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Largura (cm)</label><input class="f-in" id="np-w" type="number" placeholder="420"></div>
+      <div class="form-group"><label class="form-label">Comprimento (cm)</label><input class="f-in" id="np-h" type="number" placeholder="330"></div>
+      <div class="form-group"><label class="form-label">Pé-direito (cm)</label><input class="f-in" id="np-pd" type="number" placeholder="270"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-p" onclick="createProject()"><i class="ti ti-plus"></i> Criar projeto</button>
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL NOVO CLIENTE ═══ -->
+<div class="modal-overlay" id="modal-client">
+  <div class="modal">
+    <div class="modal-title">Novo cliente</div>
+    <div class="form-group"><label class="form-label">Nome completo</label><input class="f-in" id="nc-name" placeholder="Ex: Ana Beatriz Silva"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">E-mail</label><input class="f-in" id="nc-email" placeholder="ana@email.com"></div>
+      <div class="form-group"><label class="form-label">Telefone / WhatsApp</label><input class="f-in" id="nc-phone" placeholder="(11) 99999-0000"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Projeto / Ambiente</label><input class="f-in" id="nc-proj" placeholder="Ex: Cozinha Ap. 301"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Valor estimado (R$)</label><input class="f-in" id="nc-val" type="number" placeholder="15000"></div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select class="f-in" id="nc-status">
+          <option value="orc">Em orçamento</option>
+          <option value="apr">Aprovado</option>
+          <option value="pro">Em produção</option>
+          <option value="ins">Em instalação</option>
+          <option value="con">Concluído</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Observações</label><textarea class="f-in" id="nc-obs" placeholder="Notas sobre o cliente ou projeto..." style="resize:vertical;height:70px"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-p" onclick="createClient()"><i class="ti ti-check"></i> Salvar cliente</button>
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg">Ação realizada</span></div>
+
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+const S = {
+  brand: 'Marcenaria Studio Pro',
+  email: 'admin@marcenaria.com',
+  pass: '123456',
+  city: '',
+  phone: '',
+  acc: '#E07A20',
+  accDark: '#C96A10',
+  projects: [],
+  clients: [],
+  zoom: 100,
+  selectedFurn: null
+};
+
+const libData = {
+  cozinha: [
+    {n:'Armário superior',i:'🗄️',t:'Módulo'},
+    {n:'Armário c/ vidro',i:'🪟',t:'Módulo'},
+    {n:'Balcão inferior',i:'🧰',t:'Módulo'},
+    {n:'Balcão pia',i:'🪣',t:'Módulo'},
+    {n:'Gaveteiro 3 gavetas',i:'🗂️',t:'Módulo'},
+    {n:'Torre quente',i:'📦',t:'Módulo'},
+    {n:'Ilha central',i:'🪑',t:'Módulo'},
+    {n:'Painel revestido',i:'🔲',t:'Revestimento'},
+    {n:'Geladeira',i:'❄️',t:'Eletro'},
+    {n:'Forno embutido',i:'🍕',t:'Eletro'},
+    {n:'Micro-ondas',i:'☕',t:'Eletro'},
+    {n:'Cooktop',i:'🔥',t:'Eletro'},
+    {n:'Lava-louças',i:'🫧',t:'Eletro'},
+    {n:'Coifa',i:'💨',t:'Eletro'},
+    {n:'Nicho decorativo',i:'🏺',t:'Módulo'},
+    {n:'Armário aéreo duplo',i:'📫',t:'Módulo'}
+  ],
+  quarto: [
+    {n:'Guarda-roupa 6 portas',i:'🚪',t:'Módulo'},
+    {n:'Guarda-roupa 4 portas',i:'🚪',t:'Módulo'},
+    {n:'Cabeceira planejada',i:'🛏️',t:'Módulo'},
+    {n:'Criado-mudo',i:'🗃️',t:'Módulo'},
+    {n:'Cômodá',i:'🗂️',t:'Módulo'},
+    {n:'Gaveteiro suspenso',i:'📦',t:'Módulo'},
+    {n:'Painel de TV',i:'📺',t:'Módulo'},
+    {n:'Estante embutida',i:'📚',t:'Módulo'}
+  ],
+  closet: [
+    {n:'Módulo cabideiro duplo',i:'👕',t:'Módulo'},
+    {n:'Módulo cabideiro simples',i:'👔',t:'Módulo'},
+    {n:'Torre de gavetas',i:'🗂️',t:'Módulo'},
+    {n:'Prateleiras abertas',i:'📋',t:'Módulo'},
+    {n:'Sapateira',i:'👟',t:'Módulo'},
+    {n:'Espelho corpo inteiro',i:'🪞',t:'Acessório'},
+    {n:'Bancada de apoio',i:'🪑',t:'Módulo'},
+    {n:'Nicho iluminado',i:'💡',t:'Módulo'}
+  ],
+  homeoffice: [
+    {n:'Bancada escritório',i:'🖥️',t:'Módulo'},
+    {n:'Estante escritório',i:'📚',t:'Módulo'},
+    {n:'Gaveteiro 3 gavetas',i:'🗂️',t:'Módulo'},
+    {n:'Painel organizador',i:'📌',t:'Módulo'},
+    {n:'Armário arquivo',i:'📁',t:'Módulo'},
+    {n:'Painel de TV',i:'📺',t:'Módulo'},
+    {n:'Mesa reunião',i:'🪑',t:'Móvel'},
+    {n:'Nicho cabos',i:'🔌',t:'Acessório'}
+  ],
+  sala: [
+    {n:'Rack de TV',i:'📺',t:'Módulo'},
+    {n:'Painel TV embutido',i:'🔲',t:'Módulo'},
+    {n:'Estante sala',i:'📚',t:'Módulo'},
+    {n:'Buffet sala jantar',i:'🍽️',t:'Módulo'},
+    {n:'Aparador',i:'🪴',t:'Móvel'},
+    {n:'Nicho decorativo',i:'🏺',t:'Módulo'},
+    {n:'Sofá',i:'🛋️',t:'Decoração'},
+    {n:'Mesa de centro',i:'☕',t:'Móvel'}
+  ],
+  banheiro: [
+    {n:'Gabinete pia',i:'🚰',t:'Módulo'},
+    {n:'Armário espelho',i:'🪞',t:'Módulo'},
+    {n:'Nicho box',i:'🚿',t:'Módulo'},
+    {n:'Coluna organizadora',i:'📦',t:'Módulo'},
+    {n:'Prateleira banheiro',i:'📋',t:'Módulo'},
+    {n:'Gaveteiro banheiro',i:'🗂️',t:'Módulo'}
+  ],
+  lavanderia: [
+    {n:'Armário lavanderia',i:'🧺',t:'Módulo'},
+    {n:'Bancada tanque',i:'🪣',t:'Módulo'},
+    {n:'Prateleiras aéreas',i:'📋',t:'Módulo'},
+    {n:'Coluna secadora',i:'📦',t:'Módulo'},
+    {n:'Nicho produto',i:'🧴',t:'Módulo'}
+  ],
+  decoracao: [
+    {n:'Sofá 3 lugares',i:'🛋️',t:'Decoração'},
+    {n:'Poltrona',i:'💺',t:'Decoração'},
+    {n:'Tapete sala',i:'🔲',t:'Decoração'},
+    {n:'Luminária piso',i:'💡',t:'Decoração'},
+    {n:'Planta decorativa',i:'🪴',t:'Decoração'},
+    {n:'Quadro decorativo',i:'🖼️',t:'Decoração'},
+    {n:'Cortina',i:'🪟',t:'Decoração'},
+    {n:'Espelho decorativo',i:'🪞',t:'Decoração'}
+  ],
+  acabamentos: [
+    {n:'MDF Branco TX',i:'⬜',t:'Chapa'},
+    {n:'MDF Carvalho Natural',i:'🟫',t:'Chapa'},
+    {n:'MDF Cinza Cimento',i:'⬛',t:'Chapa'},
+    {n:'MDF Freijó',i:'🟤',t:'Chapa'},
+    {n:'Granito Branco Siena',i:'🪨',t:'Pedra'},
+    {n:'Porcelanato madeira',i:'🏷️',t:'Revestimento'},
+    {n:'Vidro bronze',i:'🔷',t:'Vidro'},
+    {n:'Alumínio escovado',i:'⬜',t:'Metal'}
+  ],
+  ferragens: [
+    {n:'Caneco slow-close',i:'🔩',t:'Ferragem'},
+    {n:'Corrediça telescópica',i:'📐',t:'Ferragem'},
+    {n:'Push-open',i:'🖐️',t:'Ferragem'},
+    {n:'Puxador alumínio',i:'—',t:'Ferragem'},
+    {n:'Dobradiça 180°',i:'🔧',t:'Ferragem'},
+    {n:'Pé regulável',i:'⚙️',t:'Ferragem'},
+    {n:'Vergalhão inox',i:'🔑',t:'Ferragem'},
+    {n:'Iluminação LED fita',i:'💡',t:'Elétrico'}
+  ]
+};
+
+/* ═══════════════════════════════════════
+   ACCENT COLOR
+═══════════════════════════════════════ */
+function applyAccent(c, d) {
+  document.documentElement.style.setProperty('--acc2', c);
+  document.documentElement.style.setProperty('--acc', d || c);
+  document.documentElement.style.setProperty('--acc-light', c + '20');
+  document.documentElement.style.setProperty('--acc-mid', c + '40');
+  S.acc = c; S.accDark = d || c;
+}
+
+/* ═══════════════════════════════════════
+   PAGES
+═══════════════════════════════════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════ */
+function doLogin() {
+  const e = document.getElementById('li-email').value.trim();
+  const p = document.getElementById('li-pass').value.trim();
+  const err = document.getElementById('li-err');
+  if (e === S.email && p === S.pass) {
+    err.style.display = 'none';
+    syncAppUI();
+    showPage('pg-app');
+    showScr('dashboard');
+  } else {
+    err.style.display = 'block';
+    document.getElementById('li-pass').focus();
+  }
+}
+
+document.getElementById('li-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  showPage('pg-login');
+}
+
+function goSetup() { showPage('pg-setup'); }
+function goLogin() { showPage('pg-login'); }
+
+/* ═══════════════════════════════════════
+   SETUP
+═══════════════════════════════════════ */
+let suStep = 1;
+function setupNext(n) {
+  if (n === 2) {
+    const nm = document.getElementById('su-name').value.trim();
+    const em = document.getElementById('su-email').value.trim();
+    const pw = document.getElementById('su-pass').value.trim();
+    if (!nm || !em || !pw) { showToast('Preencha todos os campos'); return; }
+    if (pw.length < 6) { showToast('Senha precisa ter no mínimo 6 caracteres'); return; }
+    S.email = em; S.pass = pw;
+  }
+  if (n === 3) {
+    const br = document.getElementById('su-brand').value.trim();
+    if (!br) { showToast('Informe o nome da marcenaria'); return; }
+    S.brand = br;
+    S.city = document.getElementById('su-city').value.trim();
+    S.phone = document.getElementById('su-phone').value.trim();
+    document.getElementById('su-prev-brand').textContent = S.brand;
+    document.getElementById('su-prev-user').textContent = S.email + (S.city ? ' · ' + S.city : '');
+  }
+  document.getElementById('ss' + suStep).classList.remove('active');
+  suStep = n;
+  document.getElementById('ss' + n).classList.add('active');
+  for (let i = 1; i <= 3; i++) document.getElementById('sd' + i).classList.toggle('done', i <= n);
+}
+
+function setupBack(n) {
+  document.getElementById('ss' + suStep).classList.remove('active');
+  suStep = n;
+  document.getElementById('ss' + n).classList.add('active');
+}
+
+function suPreviewBrand() {
+  const v = document.getElementById('su-brand').value.trim() || 'Marcenaria Studio Pro';
+  document.getElementById('su-brand-display').textContent = v;
+}
+
+function suPickColor(el) {
+  document.querySelectorAll('#su-colors .co').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  applyAccent(el.dataset.c, el.dataset.d);
+  document.getElementById('su-color-preview').style.background = el.dataset.c;
+}
+
+function finishSetup() {
+  syncAppUI();
+  showPage('pg-app');
+  showScr('dashboard');
+  showToast('Bem-vindo ao Marcenaria Studio Pro!');
+}
+
+/* ═══════════════════════════════════════
+   APP SYNC
+═══════════════════════════════════════ */
+function syncAppUI() {
+  document.getElementById('sb-brand').textContent = S.brand;
+  document.getElementById('sb-user').textContent = S.email;
+  document.getElementById('li-brand').textContent = S.brand;
+  document.getElementById('pres-brand-txt').textContent = '🪵 ' + S.brand;
+  document.getElementById('cfg-brand').value = S.brand;
+  document.getElementById('cfg-email').value = S.email;
+  if (S.city) document.getElementById('cfg-city').value = S.city;
+  if (S.phone) document.getElementById('cfg-phone').value = S.phone;
+  applyAccent(S.acc, S.accDark);
+  refreshDash();
+  renderLib('cozinha');
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+const scrMeta = {
+  dashboard:    { t: 'Painel principal', act: 'Novo projeto', ao: () => openModal('proj') },
+  editor:       { t: 'Editor 3D', act: 'Salvar projeto', ao: () => showToast('Projeto salvo!') },
+  library:      { t: 'Biblioteca de móveis', act: 'Adicionar ao projeto', ao: () => showToast('Adicionado ao projeto!') },
+  crm:          { t: 'Gestão de clientes', act: 'Novo cliente', ao: () => openModal('client') },
+  budget:       { t: 'Orçamentos', act: 'Novo orçamento', ao: () => showToast('Novo orçamento criado!') },
+  presentation: { t: 'Apresentação premium', act: 'Compartilhar', ao: () => showToast('Link copiado!') },
+  settings:     { t: 'Configurações', act: 'Salvar', ao: () => saveSettings() }
+};
+
+function showScr(name) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nav-i').forEach(n => n.classList.remove('on'));
+  const el = document.getElementById('scr-' + name);
+  if (el) el.classList.add('on');
+  const nav = document.querySelector(`.nav-i[onclick="showScr('${name}')"]`);
+  if (nav) nav.classList.add('on');
+  const m = scrMeta[name];
+  if (m) {
+    document.getElementById('tb-title').textContent = m.t;
+    const badge = document.getElementById('tb-badge');
+    if (name === 'dashboard') badge.textContent = S.projects.length + ' projeto(s)';
+    else if (name === 'crm') badge.textContent = S.clients.length + ' cliente(s)';
+    else if (name === 'library') badge.textContent = '340+ itens';
+    else if (name === 'editor') badge.textContent = 'Cozinha planejada';
+    else if (name === 'budget') badge.textContent = 'R$ 18.400';
+    else if (name === 'presentation') badge.textContent = 'Modo cliente';
+    else if (name === 'settings') badge.textContent = S.brand;
+    document.getElementById('tb-main-action').textContent = '';
+    document.getElementById('tb-main-action').innerHTML = `<i class="ti ti-plus"></i> ${m.act}`;
+    document.getElementById('tb-main-action').onclick = m.ao;
+  }
+  closeModal();
+}
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+function refreshDash() {
+  const pc = S.projects.length;
+  const cc = S.clients.length;
+  document.getElementById('d-proj').textContent = pc;
+  document.getElementById('d-cli').textContent = cc;
+  document.getElementById('d-proj-d').textContent = pc > 0 ? pc + ' ativo(s)' : 'Nenhum ainda';
+  document.getElementById('d-cli-d').textContent = cc > 0 ? cc + ' cadastrado(s)' : 'Cadastre o primeiro';
+  const fat = S.clients.reduce((a, c) => a + (parseFloat(c.val) || 0), 0);
+  document.getElementById('d-fat').textContent = 'R$ ' + fat.toLocaleString('pt-BR');
+  const orc = S.clients.filter(c => c.status === 'orc').length;
+  document.getElementById('d-orc').textContent = orc;
+  renderProjGrid();
+  renderCRM();
+}
+
+function renderProjGrid() {
+  const grid = document.getElementById('proj-grid');
+  let html = S.projects.map(p => `
+    <div class="pc" onclick="showScr('editor')">
+      <div class="pc-thumb" style="background:${p.bg}">${p.icon}</div>
+      <div class="pc-info">
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-cli"><i class="ti ti-user" style="font-size:11px"></i> ${p.client || 'Cliente não definido'}</div>
+        <div class="pc-footer">
+          <span class="badge b-orc">Em orçamento</span>
+          <span style="font-size:10px;color:var(--text3)">hoje</span>
+        </div>
+      </div>
+    </div>`).join('');
+  html += `<div class="pc pc-add" onclick="openModal('proj')">
+    <div class="pc-add-inner">
+      <i class="ti ti-plus"></i>
+      <span>Novo projeto</span>
+    </div>
+  </div>`;
+  grid.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════
+   MODALS
+═══════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+}
+function closeModal() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(); }));
+
+const bgMap = { '🍳': '#FFF8F0', '🛏️': '#EFF2FF', '👗': '#F0FFF4', '🖥️': '#FFF0F6', '📺': '#F5F0FF', '🚿': '#F0F8FF', '🏠': '#F5FFF0', '🏢': '#FFF5F0', '🪟': '#F8F8F8' };
+
+function createProject() {
+  const name = document.getElementById('np-name').value.trim();
+  if (!name) { showToast('Informe o nome do projeto'); return; }
+  const tipo = document.getElementById('np-tipo').value;
+  const icon = tipo.split('|')[0];
+  const client = document.getElementById('np-client').value.trim();
+  S.projects.push({ name, icon, client, bg: bgMap[icon] || '#F5F5F5' });
+  closeModal();
+  refreshDash();
+  ['np-name', 'np-client', 'np-w', 'np-h', 'np-pd'].forEach(id => document.getElementById(id).value = '');
+  showToast('Projeto criado com sucesso!');
+}
+
+function createClient() {
+  const name = document.getElementById('nc-name').value.trim();
+  if (!name) { showToast('Informe o nome do cliente'); return; }
+  S.clients.push({
+    name,
+    email: document.getElementById('nc-email').value.trim(),
+    phone: document.getElementById('nc-phone').value.trim(),
+    proj: document.getElementById('nc-proj').value.trim(),
+    val: document.getElementById('nc-val').value.trim(),
+    status: document.getElementById('nc-status').value,
+    obs: document.getElementById('nc-obs').value.trim()
+  });
+  closeModal();
+  refreshDash();
+  ['nc-name', 'nc-email', 'nc-phone', 'nc-proj', 'nc-val', 'nc-obs'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('nc-status').value = 'orc';
+  showToast('Cliente salvo com sucesso!');
+}
+
+/* ═══════════════════════════════════════
+   CRM
+═══════════════════════════════════════ */
+const statusMap = { orc: ['b-orc', 'Em orçamento'], apr: ['b-apr', 'Aprovado'], pro: ['b-pro', 'Em produção'], ins: ['b-ins', 'Instalação'], con: ['b-con', 'Concluído'] };
+
+function renderCRM() {
+  const cnt = document.getElementById('crm-count');
+  const empty = document.getElementById('crm-empty');
+  const tbl = document.getElementById('crm-table');
+  const rows = document.getElementById('crm-rows');
+  cnt.textContent = '(' + S.clients.length + ')';
+  if (!S.clients.length) { empty.style.display = 'block'; tbl.style.display = 'none'; return; }
+  empty.style.display = 'none'; tbl.style.display = 'block';
+  rows.innerHTML = S.clients.map(c => {
+    const ini = c.name.trim().split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const val = c.val ? 'R$ ' + parseFloat(c.val).toLocaleString('pt-BR') : '—';
+    const [bc, bl] = statusMap[c.status] || statusMap.orc;
+    return `<div class="ct-r">
+      <div class="cc"><div class="av">${ini}</div>${c.name}</div>
+      <div class="cc" style="color:var(--text2)">${c.proj || '—'}</div>
+      <div class="cc"><span class="badge ${bc}">${bl}</span></div>
+      <div class="cc" style="color:var(--text2)">${val}</div>
+      <div class="cc"><button class="btn btn-sm" onclick="showToast('Abrindo ficha do cliente...')"><i class="ti ti-eye"></i></button></div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   LIBRARY
+═══════════════════════════════════════ */
+function renderLib(cat) {
+  const items = libData[cat] || [];
+  const search = (document.getElementById('lib-search')?.value || '').toLowerCase();
+  const filtered = search ? items.filter(i => i.n.toLowerCase().includes(search)) : items;
+  document.getElementById('lib-grid').innerHTML = filtered.map(item =>
+    `<div class="li" onclick="showToast('${item.n} adicionado ao projeto!')">
+      <span class="li-ico">${item.i}</span>
+      <div class="li-name">${item.n}</div>
+      <div class="li-tag">${item.t}</div>
+    </div>`
+  ).join('') || '<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px">Nenhum item encontrado</div>';
+}
+
+function setLibCat(el, cat) {
+  document.querySelectorAll('.lc').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  const names = { cozinha: 'Móveis de cozinha', quarto: 'Quarto planejado', closet: 'Closet', homeoffice: 'Home Office', sala: 'Sala de estar', banheiro: 'Banheiro', lavanderia: 'Lavanderia', decoracao: 'Decoração', acabamentos: 'Acabamentos', ferragens: 'Ferragens' };
+  const cnt = (libData[cat] || []).length;
+  document.getElementById('lib-cat-title').innerHTML = `${names[cat] || cat} <span style="color:var(--text3);font-weight:400">(${cnt} itens)</span>`;
+  renderLib(cat);
+}
+
+function filterLib() {
+  const active = document.querySelector('.lc.on');
+  const cat = active ? active.getAttribute('onclick').match(/setLibCat\(this,'(\w+)'\)/)?.[1] || 'cozinha' : 'cozinha';
+  renderLib(cat);
+}
+
+/* ═══════════════════════════════════════
+   EDITOR
+═══════════════════════════════════════ */
+document.querySelectorAll('.tb2[data-tool]').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tb2[data-tool]').forEach(b => b.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+function selectFurn(id) {
+  document.querySelectorAll('.furn').forEach(f => f.classList.remove('selected'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('selected'); document.getElementById('props-title').textContent = el.textContent.trim(); }
+}
+
+function switchView(btn, mode) {
+  document.querySelectorAll('.vs-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const msgs = { '2d': 'Vista 2D ativa', '3d': 'Vista 3D ativa — renderizando...', tour: 'Tour virtual iniciando...' };
+  showToast(msgs[mode]);
+}
+
+function zoomIn() { S.zoom = Math.min(200, S.zoom + 10); applyZoom(); }
+function zoomOut() { S.zoom = Math.max(50, S.zoom - 10); applyZoom(); }
+function applyZoom() {
+  document.getElementById('room-container').style.transform = `scale(${S.zoom / 100})`;
+  document.getElementById('zoom-pct').textContent = S.zoom + '%';
+}
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+function liveApply(type) {
+  if (type === 'brand') {
+    const v = document.getElementById('cfg-brand').value.trim();
+    if (v) { document.getElementById('sb-brand').textContent = v; document.getElementById('pres-brand-txt').textContent = '🪵 ' + v; }
+  }
+  if (type === 'email') {
+    const v = document.getElementById('cfg-email').value.trim();
+    if (v) document.getElementById('sb-user').textContent = v;
+  }
+}
+
+function cfgColor(el) {
+  document.querySelectorAll('#cfg-colors .co').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  applyAccent(el.dataset.c, el.dataset.d);
+  document.getElementById('cfg-prev-btn').style.background = el.dataset.c;
+  document.getElementById('cfg-prev-btn').style.borderColor = el.dataset.c;
+  document.getElementById('cfg-prev-badge').style.background = el.dataset.c + '20';
+  document.getElementById('cfg-prev-badge').style.color = el.dataset.d;
+  document.getElementById('cfg-prev-link').style.color = el.dataset.c;
+  syncColorPicker('su-colors', el.dataset.c);
+}
+
+function syncColorPicker(groupId, color) {
+  document.querySelectorAll(`#${groupId} .co`).forEach(c => c.classList.toggle('sel', c.dataset.c === color));
+}
+
+function saveSettings() {
+  const b = document.getElementById('cfg-brand').value.trim();
+  const e = document.getElementById('cfg-email').value.trim();
+  const p = document.getElementById('cfg-pass').value.trim();
+  const p2 = document.getElementById('cfg-pass2').value.trim();
+  if (p && p !== p2) { showToast('As senhas não conferem'); return; }
+  if (b) S.brand = b;
+  if (e) S.email = e;
+  if (p) S.pass = p;
+  S.city = document.getElementById('cfg-city').value.trim();
+  S.phone = document.getElementById('cfg-phone').value.trim();
+  document.getElementById('li-email').value = S.email;
+  document.getElementById('li-brand').textContent = S.brand;
+  syncAppUI();
+  const ok = document.getElementById('cfg-saved');
+  ok.style.display = 'flex';
+  setTimeout(() => ok.style.display = 'none', 3000);
+  showToast('Configurações salvas!');
+  document.getElementById('cfg-pass').value = '';
+  document.getElementById('cfg-pass2').value = '';
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+renderLib('cozinha');
+</script>
+</body>
+</html>
